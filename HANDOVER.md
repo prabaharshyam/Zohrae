@@ -195,7 +195,7 @@ Visitor ──► www.zohrae.in (Vercel, Next.js 16)
 
 | Layer     | Choice                                                                                                                                                                                                                                                          |
 | --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Framework | **Next.js 16.4.2** (App Router, **Cache Components**, Turbopack, `partialPrefetching`). **Not the Next.js in your training data:** read `node_modules/next/dist/docs/` (see AGENTS.md).                                                                         |
+| Framework | **Next.js 16.4.6** (security patch release, upgraded 26 Nov 2026; App Router, **Cache Components**, Turbopack, `partialPrefetching`). **Not the Next.js in your training data:** read `node_modules/next/dist/docs/` (see AGENTS.md).                           |
 | UI        | React 19.3, TypeScript (strict), **Tailwind CSS v4** (via `@tailwindcss/turbopack`)                                                                                                                                                                             |
 | Motion    | **GSAP 3.15** (ScrollTrigger, SplitText, CustomEase) through one `gsap.matchMedia` helper (`lib/motion/useGsap.ts`: `MQ.motion`, `MQ.desktop`, `MQ.mobile`); **Lenis** smooth scroll on GSAP's ticker (`lib/motion/SmoothScroll.tsx`), off under reduced motion |
 | Sound     | Web Audio, synthesised (no files): `lib/sound/ui.ts`, `lib/light/sound.ts`                                                                                                                                                                                      |
@@ -445,6 +445,10 @@ npm run build && npx next start -p 3100   # production build + server for testin
 - Lighthouse numbers in the cloud are pessimistic (software GPU).
 
 ### 11.3 Conventions
+
+- **Design skills** live in `.claude/skills/` (frontend-design, ui-ux-pro-max, impeccable, web-design-guidelines, vercel-react-view-transitions, unslop; sources and licences in `.claude/skills/README.md`). Use them for craft; the Zohraé brand overrides their taste defaults.
+- **Labels:** `.label` is quiet sentence-case supporting text (12px+). Spaced capitals are `.label caps`, kept for the menu and buttons only. No Roman-numeral or "A · B" eyebrow lines above sections.
+- **Loops rest:** no animation loops forever without a live reason; attention cues play a few times and stop (see the gold switch's `touch-breathe`, stopped by `data-lamp-touched`).
 
 - **Copy in `copy/en.ts`**, long pages in `data/pages.ts`, business facts in `lib/business.ts` (env-overridable defaults).
 - **Motion:** every GSAP effect goes through `useGsap(scope, (mm, root) => …)` with `MQ.motion` / `MQ.desktop` / `MQ.mobile`. Nothing animates under reduced motion: content must be fully visible without JS motion.
