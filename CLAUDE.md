@@ -39,6 +39,10 @@ Zohraé (brand of **ZEREH VENTURES**, GSTIN 33GDZPS4274J1ZK) is an ultra-luxury 
 - `.gutter` is unlayered CSS and beats Tailwind padding utilities.
 - ScrollTriggers created before pinned sections need `refreshPriority: -1`.
 
+## Design skills
+
+Six design skills live in `.claude/skills/` (frontend-design, ui-ux-pro-max, impeccable, web-design-guidelines, vercel-react-view-transitions, unslop; sources in `.claude/skills/README.md`). Use them for craft: spacing, contrast, copy, consistency, accessibility, performance. **The Zohraé brand is pinned and wins over their taste defaults:** ivory/espresso/ochre, Bodoni Moda + Jost, italic flourishes, the light switch, and the 3D, motion and delight the owner asked for are not "slop" here. Show the owner any audit and proposed direction before changing the look.
+
 ## Content rules
 
 - Never invent reviews, testimonials, awards or offers. Launch offers stay generic until a real discount exists in Shopify.
