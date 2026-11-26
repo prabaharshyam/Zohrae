@@ -1,5 +1,6 @@
 "use client";
 
+import clsx from "clsx";
 import { useRef } from "react";
 import { LitImage } from "@/components/light/LitImage";
 import { ProductStage } from "@/components/product/ProductImage";
@@ -148,10 +149,8 @@ export function LampChapters({ lamps }: { lamps: Product[] }) {
                 </p>
               )}
 
-              <header className="gutter relative z-10 mx-auto flex w-full max-w-[1600px] items-start justify-between pt-[calc(var(--header-h)+1rem)]">
-                <p className="label opacity-80">
-                  {i === 0 ? t.eyebrow : `Lumière · ${String(i + 1).padStart(2, "0")}`}
-                </p>
+              <header className="gutter relative z-10 mx-auto flex w-full max-w-site items-start justify-between pt-[calc(var(--header-h)+1rem)]">
+                <span aria-hidden />
                 <p className="numeral text-sm not-italic opacity-80">
                   {String(i + 1).padStart(2, "0")} / {String(lamps.length).padStart(2, "0")}
                 </p>
@@ -176,12 +175,15 @@ export function LampChapters({ lamps }: { lamps: Product[] }) {
                 </div>
               )}
 
-              <footer className="gutter relative z-10 mx-auto grid w-full max-w-[1600px] gap-4 pb-8 md:grid-cols-2 md:items-end md:pb-10">
+              <footer className="gutter relative z-10 mx-auto grid w-full max-w-site gap-4 pb-8 md:grid-cols-2 md:items-end md:pb-10">
                 {/* Room on the right for the fixed light switch. */}
                 <div className="max-w-md max-md:pr-32">
-                  <h2 className="font-display text-3xl md:text-5xl">{p.title}</h2>
+                  {/* The name is already set large in the chapter; this one is for screen readers (and phones, where a stage chapter hides its large name). */}
+                  <h2 className={clsx("font-display text-3xl md:text-5xl", p.stage ? "md:sr-only" : "sr-only")}>
+                    {p.title}
+                  </h2>
                   <p className="mt-2 text-sm opacity-80 md:text-base">{p.tagline}</p>
-                  <p className="label mt-4 text-[10px] opacity-60">{copy.light.touchHint}</p>
+                  <p className="label mt-4 text-xs opacity-60">{copy.light.touchHint}</p>
                 </div>
                 <div className="flex items-center gap-5 pr-32 md:justify-end md:gap-6 md:pr-28">
                   <p className="font-display text-2xl">{formatPrice(p.priceRange.min)}</p>

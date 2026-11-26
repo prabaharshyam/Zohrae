@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default async function DreamRoomPage() {
   const products = await getProducts();
   return (
-    <div className="gutter mx-auto max-w-[1600px] pt-[calc(var(--header-h)+10vh)] pb-24">
+    <div className="gutter mx-auto max-w-site pt-[calc(var(--header-h)+10vh)] pb-24">
       <p className="label text-fg-muted">{copy.dreamRoom.eyebrow}</p>
       <h1 className="font-display mt-5 text-[length:var(--fs-h1)]">{copy.dreamRoom.title}</h1>
       <DreamRoomGrid products={products} />

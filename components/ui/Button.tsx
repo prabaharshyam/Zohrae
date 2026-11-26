@@ -19,7 +19,7 @@ export function ButtonLink({ variant = "primary", arrow, className, children, ..
   return (
     <Link
       className={clsx(
-        "label group inline-flex items-center justify-center gap-3 transition-[background-color,border-color,color] duration-300 ease-silk",
+        "label caps group inline-flex items-center justify-center gap-3 transition-[background-color,border-color,color] duration-300 ease-silk",
         styles[variant],
         className,
       )}
@@ -27,7 +27,8 @@ export function ButtonLink({ variant = "primary", arrow, className, children, ..
       {...props}
     >
       {children}
-      {arrow && (
+      {/* An arrow only on text links: a filled or outlined button already reads as an action. */}
+      {arrow && variant === "text" && (
         <ArrowIcon
           width={16}
           height={16}

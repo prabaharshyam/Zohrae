@@ -24,7 +24,7 @@ export default function AccountPage() {
 
   const t = copy.accountPage;
   return (
-    <section className="gutter mx-auto max-w-[1600px] pb-24 pt-[calc(var(--header-h)+10vh)]">
+    <section className="gutter mx-auto max-w-site pb-24 pt-[calc(var(--header-h)+10vh)]">
       <p className="label text-fg-muted">{t.eyebrow}</p>
       <h1 className="font-display mt-5 text-[length:var(--fs-h1)] leading-[1.02]">{t.title}</h1>
       <p className="mt-6 max-w-2xl text-lg text-fg-muted">{t.intro}</p>
@@ -32,7 +32,7 @@ export default function AccountPage() {
         <ButtonLink href={whatsappHref(t.whatsappMessage)} arrow>
           {t.cta}
         </ButtonLink>
-        <Link href="/shipping" className="label border-b border-line pb-1 hover:text-accent-text">
+        <Link href="/shipping" className="label caps border-b border-line pb-1 hover:text-accent-text">
           {t.shippingLink}
         </Link>
       </div>

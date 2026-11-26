@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Third-party design skills and agent worktrees, not site code.
+    ".claude/**",
   ]),
 ]);
 

@@ -27,14 +27,14 @@ export function WhyLight() {
   useGsap(ref, (mm, root) => {
     mm.add(MQ.motion, () => {
       const beats = gsap.utils.toArray<HTMLElement>(".why-beat", root);
-      gsap.set(beats, { opacity: 0, y: 30 });
+      // The first beat is there from the first frame, so the room never opens empty.
+      gsap.set(beats.slice(1), { opacity: 0, y: 30 });
       const tl = gsap.timeline({
         defaults: { ease: "none" },
         scrollTrigger: { trigger: root, start: "top top", end: "+=260%", pin: true, scrub: 0.8 },
       });
       tl.to(".why-on", { opacity: 1, duration: 3 }, 0.4)
         .to(".why-scene", { scale: 1.06, duration: 4 }, 0)
-        .to(beats[0], { opacity: 1, y: 0, duration: 0.5 }, 0.1)
         .to(beats[0], { opacity: 0, y: -30, duration: 0.4 }, 1.2)
         .to(beats[1], { opacity: 1, y: 0, duration: 0.5 }, 1.5)
         .to(beats[1], { opacity: 0, y: -30, duration: 0.4 }, 2.6)
@@ -68,9 +68,8 @@ export function WhyLight() {
           className="absolute inset-0 bg-[linear-gradient(to_top,rgb(14_11_9/0.92)_0%,rgb(14_11_9/0.35)_45%,transparent_70%)] md:bg-[linear-gradient(to_right,rgb(14_11_9/0.9)_0%,rgb(14_11_9/0.55)_34%,transparent_62%)]"
         />
 
-        <div className="gutter relative mx-auto flex h-full max-w-[1600px] flex-col justify-end pb-16 md:justify-center md:pb-0">
-          <p className="label text-moon/70">{t.eyebrow}</p>
-          <div className="mt-6 grid max-w-xl [&>*]:[grid-area:1/1] motion-reduce:gap-8 motion-reduce:[&>*]:[grid-area:auto]">
+        <div className="gutter relative mx-auto flex h-full max-w-site flex-col justify-end pb-16 md:justify-center md:pb-0">
+          <div className="grid max-w-xl [&>*]:[grid-area:1/1] motion-reduce:gap-8 motion-reduce:[&>*]:[grid-area:auto]">
             {t.beats.map((b) => (
               <div key={b.title} className="why-beat">
                 <h2 className="font-display text-[length:var(--fs-h2)] leading-[1.02]">{b.title}</h2>

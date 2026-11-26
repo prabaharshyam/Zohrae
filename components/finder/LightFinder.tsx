@@ -113,7 +113,7 @@ export function LightFinder({ lamps }: { lamps: Product[] }) {
               <button
                 type="button"
                 onClick={() => transition(() => setAnswers((a) => a.slice(0, -1)))}
-                className="label mt-10 text-[10px] text-fg-muted hover:text-fg"
+                className="label caps mt-10 text-[10px] text-fg-muted hover:text-fg"
               >
                 ← {copy.finder.back}
               </button>
@@ -187,7 +187,7 @@ function Results({ ranked, answers, onRestart }: { ranked: Product[]; answers: A
             <button
               type="button"
               onClick={onRestart}
-              className="label h-12 border border-current/40 px-7 text-[11px] hover:border-current md:h-14"
+              className="label caps h-12 border border-current/40 px-7 text-[11px] hover:border-current md:h-14"
             >
               {t.again}
             </button>

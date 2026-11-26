@@ -22,7 +22,7 @@ export async function Footer() {
 
   return (
     <footer className="relative border-t border-line">
-      <div className="gutter mx-auto max-w-[1600px] pt-16 md:pt-24">
+      <div className="gutter mx-auto max-w-site pt-16 md:pt-24">
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-[1.2fr_repeat(3,1fr)] md:gap-12">
           <div className="col-span-2 max-w-xs md:col-span-1">
             <Logo variant="full" title={copy.brand.name} className="w-52" />
@@ -32,7 +32,7 @@ export async function Footer() {
                 href={whatsappHref(copy.footer.conciergeMessage)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="label mt-6 inline-flex items-center gap-2 border-b border-line pb-1 transition-colors hover:text-accent-text"
+                className="label caps mt-6 inline-flex items-center gap-2 border-b border-line pb-1 transition-colors hover:text-accent-text"
               >
                 <WhatsAppIcon width={16} height={16} />
                 {copy.footer.concierge}
@@ -77,23 +77,23 @@ export async function Footer() {
         <div className="mt-16 flex flex-col gap-6 border-t border-line pt-8 md:flex-row md:items-center md:justify-between">
           <ul aria-label="Accepted payments" className="flex flex-wrap gap-2">
             {copy.trust.payments.map((p) => (
-              <li key={p} className="label border border-line px-3 py-1.5 text-[10px]">
+              <li key={p} className="label border border-line px-3 py-1.5 text-xs">
                 {p}
               </li>
             ))}
-            <li className="label px-1 py-1.5 text-[10px] text-fg-muted">{copy.trust.prepaidOnly}</li>
+            <li className="label px-1 py-1.5 text-xs text-fg-muted">{copy.trust.prepaidOnly}</li>
           </ul>
           <p className="label text-fg-muted">{copy.trust.shipping}</p>
         </div>
       </div>
 
       {/* Outline wordmark that fills with gold light as you arrive. */}
-      <div className="gutter mx-auto max-w-[1600px] pb-6 pt-14">
+      <div className="gutter mx-auto max-w-site pb-6 pt-14">
         <FooterWordmark />
       </div>
 
       {/* Right padding keeps the last row clear of the fixed light switch. */}
-      <div className="gutter mx-auto grid max-w-[1600px] gap-x-6 gap-y-4 pb-8 text-xs text-fg-muted md:grid-cols-[1fr_auto_1fr] md:items-center md:!pr-[calc(var(--gutter)+7rem)]">
+      <div className="gutter mx-auto grid max-w-site gap-x-6 gap-y-4 pb-8 text-xs text-fg-muted md:grid-cols-[1fr_auto_1fr] md:items-center md:!pr-[calc(var(--gutter)+7rem)]">
         <div className="space-y-2">
           <p>{copy.footer.rights(year, business.legalName)}</p>
           {gstin && <p>GSTIN {gstin}</p>}

@@ -25,7 +25,7 @@ export default async function CollectionPage({ params }: PageProps<"/collections
   if (!collection) notFound();
 
   return (
-    <div className="gutter mx-auto max-w-[1600px] pt-[calc(var(--header-h)+10vh)] pb-24">
+    <div className="gutter mx-auto max-w-site pt-[calc(var(--header-h)+10vh)] pb-24">
       <header className="max-w-3xl">
         <p className="label text-fg-muted">{collection.eyebrow}</p>
         <h1 className="font-display mt-5 text-[length:var(--fs-h1)]">{collection.title}</h1>

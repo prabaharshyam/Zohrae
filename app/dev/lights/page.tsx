@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 export default async function LightPairsPage() {
   const lamps = await getProducts({ type: "Lamp" });
   return (
-    <section className="gutter mx-auto max-w-[1600px] pt-[calc(var(--header-h)+6vh)]">
+    <section className="gutter mx-auto max-w-site pt-[calc(var(--header-h)+6vh)]">
       <p className="label text-fg-muted">Developer tool</p>
       <h1 className="font-display mt-4 text-[length:var(--fs-h2)]">
         Light <em className="italic">pairs</em>

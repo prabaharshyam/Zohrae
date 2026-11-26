@@ -107,7 +107,7 @@ export function Header({ collections }: { collections: NavCollection[] }) {
     <>
       <a
         href="#main"
-        className="label fixed left-4 top-3 z-[60] -translate-y-20 bg-espresso px-4 py-3 text-ivory focus:translate-y-0"
+        className="label caps fixed left-4 top-3 z-[60] -translate-y-20 bg-espresso px-4 py-3 text-ivory focus:translate-y-0"
       >
         {copy.nav.skipToContent}
       </a>
@@ -125,7 +125,7 @@ export function Header({ collections }: { collections: NavCollection[] }) {
             : undefined
         }
       >
-        <div className="gutter mx-auto grid h-full max-w-[1600px] grid-cols-[1fr_auto_1fr] items-center gap-4">
+        <div className="gutter mx-auto grid h-full max-w-site grid-cols-[1fr_auto_1fr] items-center gap-4">
           {/* Left: menu (mobile) / primary nav (desktop) */}
           <div className="flex items-center">
             <button
@@ -140,7 +140,7 @@ export function Header({ collections }: { collections: NavCollection[] }) {
             </button>
 
             <nav aria-label="Primary" className="hidden md:block">
-              <ul className="label flex items-center gap-7">
+              <ul className="label caps flex items-center gap-7">
                 <li className="relative" ref={collectionsRef}>
                   <button
                     type="button"
@@ -202,7 +202,7 @@ export function Header({ collections }: { collections: NavCollection[] }) {
               className="group flex h-11 items-center gap-2 px-2"
               aria-label={`${copy.nav.cart}, ${copy.cart.count(cartCountValue)}`}
             >
-              <span className="label hidden lg:inline">{copy.nav.cart}</span>
+              <span className="label caps hidden lg:inline">{copy.nav.cart}</span>
               <span className="relative">
                 <BagIcon />
                 <span className="absolute -right-1.5 -top-1 grid size-4 place-items-center rounded-full bg-ochre text-[9px] font-normal text-espresso">
@@ -253,7 +253,7 @@ function CollectionsPanel({ id, open, collections }: { id: string; open: boolean
         {collections.map((c) => (
           <li key={c.handle}>
             <Link href={`/collections/${c.handle}`} className="group block">
-              <span className="label block text-[10px] text-fg-muted">{c.eyebrow}</span>
+              <span className="label block text-xs text-fg-muted">{c.eyebrow}</span>
               <span className="font-display block text-2xl transition-colors group-hover:text-accent-text">
                 {c.title}
               </span>
@@ -280,7 +280,7 @@ function MobileMenu({ id, open, collections }: { id: string; open: boolean; coll
           ))}
         </ul>
         <hr className="hairline my-8" />
-        <ul className="label space-y-5">
+        <ul className="label caps space-y-5">
           {copy.nav.primary.slice(1).map((item) => (
             <li key={item.href}>
               <Link href={item.href} className="block py-1">

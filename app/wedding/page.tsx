@@ -12,7 +12,7 @@ export default async function WeddingPage() {
   const products = await getProducts({ collection: "wedding-atelier" });
   return (
     <MadeForLanding
-      eyebrow="VI · Matrimonio"
+      eyebrow="Matrimonio"
       title={
         <>
           For the bride, the groom, <em className="italic">and everyone who loves them</em>.

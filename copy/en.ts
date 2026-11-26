@@ -55,21 +55,18 @@ export const copy = {
     scrollCue: "Pull to begin",
 
     gallery: {
-      eyebrow: "I · In the spotlight",
       title: "Lamps in the spotlight",
       body: "Each piece is printed as one continuous line, then sanded and finished by hand. Flip the switch to see them glow.",
       cta: "See every lamp",
     },
 
     collection: {
-      eyebrow: "II · The Lumière Collection",
       title: "Every lamp, one room",
       body: "The whole collection, side by side. Touch the gold button on any base to light it, or light them all at once.",
       cta: (n: number) => `Explore all ${n} lamps`,
     },
 
     why: {
-      eyebrow: "III · Why light is the ultimate luxury",
       beats: [
         {
           title: "The most beautiful homes aren't lit. They're layered.",
@@ -88,7 +85,6 @@ export const copy = {
     },
 
     atelier: {
-      eyebrow: "IV · L'Atelier",
       title: "From thread to treasure",
       steps: [
         {
@@ -121,14 +117,12 @@ export const copy = {
     },
 
     vessels: {
-      eyebrow: "V · Vases & Vessels",
       title: "Quiet forms for living things",
       body: "Vases and planters from the same printer and the same hands: made to hold one stem, a whole armful, or nothing at all.",
       cta: "Explore vessels",
     },
 
     artWall: {
-      eyebrow: "VI · Galleria",
       title: "Art for the walls around the light",
       body: "Framed prints in solid wood with a hand-cut mount, in three sizes. Choose one of ours, or send us yours: a photograph, a painting, a first drawing.",
       cta: "Explore the frames",
@@ -142,7 +136,6 @@ export const copy = {
     },
 
     conscious: {
-      eyebrow: "VII · Conscious luxury",
       title: "Made from plants, made to last",
       stages: ["Grown", "Spun", "Sculpted", "Kept"],
       points: [
@@ -173,7 +166,6 @@ export const copy = {
     ],
 
     room: {
-      eyebrow: "VIII · Shop the room",
       title: "See it where it lives",
       body: "Real rooms, real evenings. Choose a room, then tap the glowing point on the lamp.",
       hotspot: (name: string) => `See ${name}`,
@@ -191,7 +183,6 @@ export const copy = {
     ],
 
     circle: {
-      eyebrow: "IX · The Zohraé Circle",
       title: "Be first to see new pieces",
       body: "Members get early access to limited editions, and a private welcome gift.",
       placeholder: "Your email",
@@ -215,7 +206,7 @@ export const copy = {
     shipsIn: "Made to order · ships in 5–7 days",
     buyNow: "Buy now",
     added: "Beautiful choice.",
-    soldOut: "Being crafted — join the waitlist",
+    soldOut: "Join the waitlist",
     handcrafted: "Handcrafted",
     limited: "Limited",
     edition: (n: number, of: number) => `No. ${String(n).padStart(2, "0")} of ${of}`,

@@ -43,8 +43,7 @@ export function Circle() {
         className="absolute left-1/2 top-0 size-[70vmax] -translate-x-1/2 -translate-y-1/2 rounded-full [background:radial-gradient(circle,rgb(255_184_105/0.16),transparent_60%)]"
       />
       <div className="gutter relative mx-auto max-w-3xl py-24 text-center md:py-32">
-        <p className="label text-moon/60">{t.eyebrow}</p>
-        <h2 className="font-display mt-5 text-[length:var(--fs-h1)]">{t.title}</h2>
+        <h2 className="font-display text-[length:var(--fs-h1)]">{t.title}</h2>
         <p className="mx-auto mt-5 max-w-md text-moon/75">{t.body}</p>
 
         {state.kind === "joined" ? (
@@ -72,7 +71,7 @@ export function Circle() {
               type="submit"
               disabled={state.kind === "sending"}
               className={clsx(
-                "label h-12 bg-ochre px-7 text-espresso md:h-14",
+                "label caps h-12 bg-ochre px-7 text-espresso md:h-14",
                 state.kind === "sending" && "opacity-70",
               )}
             >

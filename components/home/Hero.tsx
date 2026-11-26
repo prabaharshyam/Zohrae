@@ -112,7 +112,7 @@ export function Hero({ product }: { product: Product }) {
         className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,var(--night)_50svh,rgb(14_11_9/0.4)_56svh,transparent_64%)] md:bg-[linear-gradient(to_left,rgb(14_11_9/0.8),rgb(14_11_9/0.25)_55%,transparent_75%)]"
       />
 
-      <div className="hero-copy gutter pointer-events-none relative z-10 mx-auto flex h-full max-w-[1600px] flex-col justify-end pb-28 md:items-end md:justify-center md:pb-0">
+      <div className="hero-copy gutter pointer-events-none relative z-10 mx-auto flex h-full max-w-site flex-col justify-end pb-28 md:items-end md:justify-center md:pb-0">
         <div className="pointer-events-auto max-w-xl md:text-right">
           <p className="hero-fade label text-moon/70">{copy.home.heroEyebrow}</p>
           <h1 className="font-display mt-5 text-[clamp(3.25rem,8vw,8.5rem)] leading-[0.95]">
@@ -131,7 +131,7 @@ export function Hero({ product }: { product: Product }) {
         </div>
       </div>
 
-      <p className="hero-fade label pointer-events-none absolute bottom-6 left-[var(--gutter)] z-10 hidden text-[10px] text-moon/55 md:block">
+      <p className="hero-fade label pointer-events-none absolute bottom-6 left-[var(--gutter)] z-10 hidden text-xs text-moon/55 md:block">
         {copy.light.touchHint}
       </p>
     </section>

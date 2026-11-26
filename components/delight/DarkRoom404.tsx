@@ -101,7 +101,7 @@ export function DarkRoom404() {
           ))}
         </svg>
         <span className="block size-5 rounded-full bg-[radial-gradient(circle_at_35%_30%,#f7dc9a,#c0823a_60%,#7a4f1e)] shadow-[0_2px_10px_rgb(0_0_0/0.5)] transition-transform group-hover:scale-110" />
-        {!lit && <span className="label mt-4 text-[10px] text-moon/60">{copy.notFound.pull}</span>}
+        {!lit && <span className="label mt-4 text-xs text-moon/60">{copy.notFound.pull}</span>}
       </button>
 
       <div

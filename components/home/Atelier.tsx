@@ -155,11 +155,10 @@ export function Atelier() {
         step === 3 && "is-dark",
       )}
     >
-      <div className="gutter mx-auto grid h-svh min-h-[620px] max-w-[1600px] grid-rows-[auto_1fr] gap-6 pt-[calc(var(--header-h)+1.5rem)] pb-6 md:grid-cols-[1fr_1.1fr] md:grid-rows-1 md:items-center md:gap-16 md:pb-0">
+      <div className="gutter mx-auto grid h-svh min-h-[620px] max-w-site grid-rows-[auto_1fr] gap-6 pt-[calc(var(--header-h)+1.5rem)] pb-6 md:grid-cols-[1fr_1.1fr] md:grid-rows-1 md:items-center md:gap-16 md:pb-0">
         {/* The story */}
         <div className="relative z-10">
-          <p className="label text-fg-muted">{t.eyebrow}</p>
-          <h2 className="font-display mt-3 text-[length:var(--fs-h2)] leading-[1.02]">{t.title}</h2>
+          <h2 className="font-display text-[length:var(--fs-h2)] leading-[1.02]">{t.title}</h2>
 
           <div className="mt-8 flex items-start gap-6 md:mt-12">
             {/* Step counter with a filament that fills */}
@@ -167,7 +166,7 @@ export function Atelier() {
               <span className="font-display text-5xl leading-none md:text-7xl">
                 {String(step + 1).padStart(2, "0")}
               </span>
-              <span className="label mt-2 text-[10px] text-fg-muted">/ 05</span>
+              <span className="label mt-2 text-xs text-fg-muted">/ 05</span>
               <span className="relative mt-4 hidden h-28 w-px bg-line md:block">
                 <span
                   className="absolute inset-x-0 top-0 bg-ochre shadow-[0_0_8px_rgb(255_184_105/0.8)] transition-[height] duration-500 ease-silk"

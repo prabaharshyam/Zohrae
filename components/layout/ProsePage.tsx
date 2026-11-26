@@ -4,12 +4,12 @@ import type { ProsePage as Page } from "@/data/pages";
 /** A long-form page: eyebrow, title and intro, then numbered sections. */
 export function ProsePage({ page, aside, children }: { page: Page; aside?: ReactNode; children?: ReactNode }) {
   return (
-    <article className="gutter mx-auto max-w-[1600px] pb-24 pt-[calc(var(--header-h)+10vh)]">
+    <article className="gutter mx-auto max-w-site pb-24 pt-[calc(var(--header-h)+10vh)]">
       <header className="max-w-4xl">
         <p className="label text-fg-muted">{page.eyebrow}</p>
         <h1 className="font-display mt-5 text-[length:var(--fs-h1)] leading-[1.02]">{page.title}</h1>
         <p className="mt-6 max-w-2xl text-lg text-fg-muted">{page.intro}</p>
-        {page.updated && <p className="label mt-6 text-[10px] text-fg-muted">Last updated {page.updated}</p>}
+        {page.updated && <p className="label mt-6 text-xs text-fg-muted">Last updated {page.updated}</p>}
       </header>
       <div className="mt-16 grid gap-16 md:grid-cols-[1fr_minmax(0,46rem)] md:gap-24">
         <aside className="md:sticky md:top-32 md:self-start">{aside}</aside>

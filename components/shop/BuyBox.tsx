@@ -131,7 +131,7 @@ export function BuyBox({
           <s className="ml-3 text-base text-fg-muted">{formatPrice(variant.compareAtPrice)}</s>
         )}
         {product.unit && <span className="text-base text-fg-muted"> / {product.unit.label}</span>}
-        <span className="label ml-3 text-[10px] text-fg-muted">{copy.product.priceNote}</span>
+        <span className="label ml-3 text-xs text-fg-muted">{copy.product.priceNote}</span>
       </p>
       {product.unit && (
         <p className="mt-3 text-sm text-fg-muted">
@@ -228,7 +228,7 @@ export function BuyBox({
           onClick={add}
           disabled={!available}
           data-magnetic
-          className="label flex h-14 flex-1 items-center justify-center bg-ochre text-espresso transition-[background-color,opacity] hover:bg-[color-mix(in_oklab,var(--ochre)_88%,white)] disabled:opacity-50"
+          className="label caps flex h-14 flex-1 items-center justify-center bg-ochre text-espresso transition-[background-color,opacity] hover:bg-[color-mix(in_oklab,var(--ochre)_88%,white)] disabled:opacity-50"
         >
           {available ? copy.product.addToCart : copy.product.soldOut}
         </button>

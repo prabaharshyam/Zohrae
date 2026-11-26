@@ -9,8 +9,8 @@ const [VX, VY, VW, VH] = WORDMARK_VIEWBOX.split(" ").map(Number);
 
 /**
  * The big wordmark at the very end of the page. As you arrive it fills with
- * gold light from the bottom; once full, a slow band of light sweeps across
- * the letters now and then, a warm glow follows the cursor over them, and
+ * gold light from the bottom; once full, a band of light sweeps across
+ * the letters once, a warm glow follows the cursor over them, and
  * the accent of the É gives a little bob.
  */
 export function FooterWordmark() {
@@ -21,8 +21,9 @@ export function FooterWordmark() {
       const fill = root.querySelector(".wordmark-fill");
       const shine = root.querySelector(".wordmark-shine");
       const accent = root.querySelector(".wordmark-accent");
+      let arrived = false;
       const sweep = gsap
-        .timeline({ paused: true, repeat: -1, repeatDelay: 3.5 })
+        .timeline({ paused: true })
         .fromTo(shine, { attr: { x: VX - 420 } }, { attr: { x: VX + VW + 120 }, duration: 2.4, ease: "power2.inOut" })
         .fromTo(accent, { y: 0 }, { y: -10, duration: 0.35, yoyo: true, repeat: 1, ease: "power2.out" }, 1.9);
 
@@ -40,7 +41,13 @@ export function FooterWordmark() {
             // Measured after the pinned chapters above have taken their space.
             refreshPriority: -1,
             invalidateOnRefresh: true,
-            onUpdate: (st) => (st.progress > 0.98 ? sweep.play() : sweep.pause(0)),
+            // One sweep each time the visitor arrives at the end, not a loop.
+            onUpdate: (st) => {
+              if (st.progress > 0.98 && !arrived) {
+                arrived = true;
+                sweep.restart();
+              } else if (st.progress < 0.9) arrived = false;
+            },
           },
         },
       );

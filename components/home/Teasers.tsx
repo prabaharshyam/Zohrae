@@ -9,7 +9,7 @@ const PHOTOS = ["/products/personalised-insulated-tumbler/photo.webp", "/product
 /** VII & VIII · Personalised gifts and Wedding Atelier, as two photographic panels. */
 export function Teasers() {
   return (
-    <section className="gutter mx-auto max-w-[1600px] py-24 md:py-32">
+    <section className="gutter mx-auto max-w-site py-24 md:py-32">
       <Reveal className="grid gap-4 md:grid-cols-2 md:gap-6">
         {copy.home.teasers.map((t, i) => (
           <Link

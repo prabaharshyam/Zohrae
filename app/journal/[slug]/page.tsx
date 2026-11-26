@@ -41,7 +41,7 @@ export default async function ArticlePage({ params }: PageProps<"/journal/[slug]
         }}
       />
       <header className="gutter mx-auto max-w-3xl">
-        <Link href="/journal" className="label text-[10px] text-fg-muted hover:text-fg">
+        <Link href="/journal" className="label text-xs text-fg-muted hover:text-fg">
           ← Journal
         </Link>
         <h1 className="font-display mt-6 text-[length:var(--fs-h1)] leading-[1.02]">{a.title}</h1>

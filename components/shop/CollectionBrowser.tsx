@@ -83,12 +83,12 @@ export function CollectionBrowser({ products }: { products: Product[] }) {
         ))}
         <div className="ml-auto flex shrink-0 items-center gap-4">
           {lamps.length > 0 && <LightsPill handles={lamps} />}
-          <label className="label flex items-center gap-2 text-[10px] text-fg-muted">
+          <label className="label flex items-center gap-2 text-xs text-fg-muted">
             {copy.shop.sort}
             <select
               value={sort}
               onChange={(e) => (setSort(e.target.value as Sort), setChanged(true))}
-              className="label h-9 border border-line bg-bg px-2 text-[10px] text-fg"
+              className="label h-9 border border-line bg-bg px-2 text-xs text-fg"
             >
               <option value="featured">{copy.shop.sortFeatured}</option>
               <option value="new">{copy.shop.sortNew}</option>
@@ -100,7 +100,7 @@ export function CollectionBrowser({ products }: { products: Product[] }) {
       </div>
 
       <h2 className="sr-only">{copy.shop.pieces}</h2>
-      <p className="label mt-8 text-[10px] text-fg-muted" aria-live="polite">
+      <p className="label mt-8 text-xs text-fg-muted" aria-live="polite">
         {copy.cart.count(shown.length)}
       </p>
       {shown.length === 0 ? (

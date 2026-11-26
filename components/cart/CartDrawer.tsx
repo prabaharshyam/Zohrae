@@ -94,7 +94,7 @@ export function CartContents({ onNavigate, page }: { onNavigate?: () => void; pa
       <header className={clsx("flex items-center justify-between border-b border-line", page ? "pb-6" : "px-6 py-5")}>
         <h2 data-no-reveal className="font-display text-3xl">
           {copy.cart.title}{" "}
-          <span className="label ml-2 align-middle text-[10px] text-fg-muted">{copy.cart.count(count)}</span>
+          <span className="label ml-2 align-middle text-xs text-fg-muted">{copy.cart.count(count)}</span>
         </h2>
         {!page && (
           <button
@@ -116,7 +116,7 @@ export function CartContents({ onNavigate, page }: { onNavigate?: () => void; pa
           )}
         >
           <p className="font-display text-2xl italic text-fg-muted">{copy.cart.empty}</p>
-          <Link href="/collections/lumiere" onClick={onNavigate} className="label border-b border-current/40 pb-1">
+          <Link href="/collections/lumiere" onClick={onNavigate} className="label caps border-b border-current/40 pb-1">
             {copy.cart.emptyCta}
           </Link>
         </div>
@@ -136,7 +136,7 @@ export function CartContents({ onNavigate, page }: { onNavigate?: () => void; pa
             <p className="mt-1 text-xs text-fg-muted">{copy.cart.giftNote}</p>
             <div className="mt-5 border-t border-line pt-5">
               <label className="flex cursor-pointer items-center justify-between gap-4">
-                <span className="label text-[10px]">{copy.cart.giftToggle}</span>
+                <span className="label text-xs">{copy.cart.giftToggle}</span>
                 <input
                   type="checkbox"
                   role="switch"
@@ -170,7 +170,7 @@ export function CartContents({ onNavigate, page }: { onNavigate?: () => void; pa
               type="button"
               onClick={checkout}
               disabled={pending}
-              className="label mt-6 flex h-14 w-full items-center justify-center bg-ochre text-espresso transition-opacity disabled:opacity-60"
+              className="label caps mt-6 flex h-14 w-full items-center justify-center bg-ochre text-espresso transition-opacity disabled:opacity-60"
             >
               {pending ? "…" : copy.cart.checkout}
             </button>
@@ -236,7 +236,7 @@ function Line({ line, onNavigate }: { line: CartLine; onNavigate?: () => void })
           <button
             type="button"
             onClick={() => cart.remove(line.id)}
-            className="label text-[10px] text-fg-muted hover:text-fg"
+            className="label caps text-[10px] text-fg-muted hover:text-fg"
           >
             {copy.cart.remove}
           </button>

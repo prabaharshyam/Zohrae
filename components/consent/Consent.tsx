@@ -111,18 +111,18 @@ export function Consent() {
         <button
           type="button"
           onClick={() => decide("granted")}
-          className="label h-11 bg-ochre px-6 text-[10px] text-espresso"
+          className="label caps h-11 bg-ochre px-6 text-[10px] text-espresso"
         >
           {t.accept}
         </button>
         <button
           type="button"
           onClick={() => decide("denied")}
-          className="label h-11 border border-line px-6 text-[10px]"
+          className="label caps h-11 border border-line px-6 text-[10px]"
         >
           {t.essential}
         </button>
-        <a href="/privacy" className="label ml-auto self-center text-[10px] text-fg-muted underline">
+        <a href="/privacy" className="label ml-auto self-center text-xs text-fg-muted underline">
           {t.more}
         </a>
       </div>

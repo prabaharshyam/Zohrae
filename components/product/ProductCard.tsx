@@ -7,8 +7,6 @@ import { ProductImage } from "./ProductImage";
 
 /** Product card: photo (lamps keep their own switch), name, price, tagline, and a Dream Room heart. */
 export function ProductCard({ product, priority }: { product: Product; priority?: boolean }) {
-  const tags = [copy.product.handcrafted, product.editionSize ? copy.product.limited : null].filter(Boolean);
-
   // The title link stretches over the whole card, so the lamp's own switch
   // (a button) can sit on the photo without being nested inside a link. The
   // photo sits above the link but lets clicks through; only its switch catches them.
@@ -31,7 +29,7 @@ export function ProductCard({ product, priority }: { product: Product; priority?
             {product.title}
           </Link>
         </h3>
-        <p className="shrink-0 text-sm">
+        <p className="shrink-0 text-sm tabular-nums">
           {product.priceRange.max.amount > product.priceRange.min.amount && (
             <span className="text-fg-muted">{copy.product.from} </span>
           )}
@@ -40,7 +38,7 @@ export function ProductCard({ product, priority }: { product: Product; priority?
         </p>
       </div>
       <p className="mt-2 line-clamp-2 text-sm text-fg-muted">{product.tagline}</p>
-      <p className="label mt-3 text-[10px] text-accent-text">{tags.join(" · ")}</p>
+      {product.editionSize ? <p className="label mt-3 text-xs text-accent-text">{copy.product.limited}</p> : null}
     </article>
   );
 }

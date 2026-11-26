@@ -19,6 +19,17 @@ let lastId: string | null = null;
 let seq = 0;
 let flips = -1;
 
+/** Once a visitor has touched any lamp, the gold switches stop breathing: they've found them. */
+const TOUCHED_KEY = "zohrae:lamp-touched";
+function markTouched() {
+  document.documentElement.dataset.lampTouched = "";
+  try {
+    sessionStorage.setItem(TOUCHED_KEY, "1");
+  } catch {
+    // ignore
+  }
+}
+
 function emit(cause: Cause, id: string | null) {
   lastCause = cause;
   lastId = id;
@@ -35,6 +46,11 @@ if (typeof window !== "undefined") {
     emit("room", null);
   });
   flips = light.get().flips;
+  try {
+    if (sessionStorage.getItem(TOUCHED_KEY) === "1") document.documentElement.dataset.lampTouched = "";
+  } catch {
+    // ignore
+  }
 }
 
 export const lamps = {
@@ -47,6 +63,7 @@ export const lamps = {
   },
   set(id: string, on: boolean, cause: Cause = "touch") {
     overrides.set(id, on);
+    if (cause === "touch") markTouched();
     emit(cause, id);
   },
   toggle(id: string) {

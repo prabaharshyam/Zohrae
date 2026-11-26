@@ -83,7 +83,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[hand
         </section>
       )}
 
-      <ul className="label mt-12 grid grid-cols-2 gap-3 border-t border-line pt-8 text-[10px] text-fg-muted">
+      <ul className="label mt-12 grid grid-cols-2 gap-3 border-t border-line pt-8 text-xs text-fg-muted">
         {copy.trust.items.map((t) => (
           <li key={t}>✦ {t}</li>
         ))}
@@ -141,7 +141,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[hand
       {product.personalise ? (
         <PersonalisedProduct product={product} header={header} details={details} />
       ) : (
-        <div className="gutter mx-auto grid max-w-[1600px] gap-10 pt-[calc(var(--header-h)+3rem)] md:grid-cols-[1.3fr_1fr] md:gap-16">
+        <div className="gutter mx-auto grid max-w-site gap-10 pt-[calc(var(--header-h)+3rem)] md:grid-cols-[1.3fr_1fr] md:gap-16">
           <Gallery product={product} />
           <div className="md:sticky md:top-28 md:self-start">
             {header}
@@ -154,7 +154,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[hand
       )}
 
       {related.length > 0 && (
-        <section className="gutter mx-auto mt-32 max-w-[1600px] pb-24">
+        <section className="gutter mx-auto mt-32 max-w-site pb-24">
           <h2 className="font-display text-[length:var(--fs-h2)]">{copy.product.related}</h2>
           <Reveal className="mt-10 grid grid-cols-2 gap-x-4 gap-y-12 md:grid-cols-4 md:gap-x-8">
             {related.map((p) => (

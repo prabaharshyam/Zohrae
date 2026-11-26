@@ -19,11 +19,10 @@ export function CollectionGrid({ lamps }: { lamps: Product[] }) {
   const shown = lamps.slice(0, LIMIT);
   return (
     <section id="collection" data-header-tone data-torch className="on-night relative py-24 md:py-36">
-      <Reveal className="gutter relative z-[1] mx-auto max-w-[1600px]">
+      <Reveal className="gutter relative z-[1] mx-auto max-w-site">
         <div className="reveal-item flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <div className="max-w-xl">
-            <p className="label text-fg-muted">{t.eyebrow}</p>
-            <h2 className="font-display mt-4 text-[length:var(--fs-h2)]">{t.title}</h2>
+            <h2 className="font-display text-[length:var(--fs-h2)]">{t.title}</h2>
             <p className="mt-4 text-fg-muted">{t.body}</p>
           </div>
           <LightsPill handles={shown.filter((p) => p.imageOn).map((p) => p.handle)} />

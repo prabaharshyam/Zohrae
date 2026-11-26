@@ -12,7 +12,7 @@ export function ContactCard() {
         href={whatsappHref(copy.footer.conciergeMessage)}
         target="_blank"
         rel="noopener noreferrer"
-        className="label mt-5 inline-flex items-center gap-2 border-b border-current/40 pb-1 hover:border-current"
+        className="label caps mt-5 inline-flex items-center gap-2 border-b border-current/40 pb-1 hover:border-current"
       >
         <WhatsAppIcon width={16} height={16} />
         {copy.footer.concierge}

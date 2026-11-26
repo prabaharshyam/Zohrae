@@ -30,7 +30,10 @@ export function Conscious() {
         const len = p.getTotalLength();
         gsap.set(p, { strokeDasharray: len, strokeDashoffset: len });
       });
-      const tl = gsap.timeline({ scrollTrigger: { trigger: root, start: "top 75%", end: "center 55%", scrub: 0.6 } });
+      // Drawn as the drawings themselves come into view, so they never sit on screen as an empty band.
+      const tl = gsap.timeline({
+        scrollTrigger: { trigger: ".conscious-drawings", start: "top 92%", end: "bottom 62%", scrub: 0.6 },
+      });
       paths.forEach((p, i) => tl.to(p, { strokeDashoffset: 0, ease: "none", duration: 1 }, i * 0.7));
       tl.from(".stage-label", { opacity: 0, y: 10, stagger: 0.7, duration: 0.4 }, 0.3);
       gsap.from(".conscious-point", {
@@ -44,11 +47,13 @@ export function Conscious() {
 
   return (
     <section ref={ref} className="sage-band">
-      <div className="gutter mx-auto max-w-[1600px] py-24 md:py-36">
-        <p className="label text-fg-muted">{t.eyebrow}</p>
-        <h2 className="font-display mt-4 max-w-3xl text-[length:var(--fs-h1)]">{t.title}</h2>
+      <div className="gutter mx-auto max-w-site py-24 md:py-32">
+        <h2 className="font-display max-w-3xl text-[length:var(--fs-h1)]">{t.title}</h2>
 
-        <div className="mt-14 grid grid-cols-2 gap-x-3 gap-y-10 md:mt-20 md:grid-cols-4 md:gap-10" aria-hidden>
+        <div
+          className="conscious-drawings mt-14 grid grid-cols-2 gap-x-3 gap-y-10 md:mt-16 md:grid-cols-4 md:gap-10"
+          aria-hidden
+        >
           {DRAWINGS.map((d, i) => (
             <figure key={i} className="flex flex-col items-center">
               <svg viewBox="0 0 120 160" className="w-full max-w-[180px]" fill="none">

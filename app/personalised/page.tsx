@@ -12,7 +12,7 @@ export default async function PersonalisedPage() {
   const products = await getProducts({ collection: "personalised-gifts" });
   return (
     <MadeForLanding
-      eyebrow="V · Fatto per te"
+      eyebrow="Fatto per te"
       title={
         <>
           Names, monograms and messages, <em className="italic">made for them</em>.

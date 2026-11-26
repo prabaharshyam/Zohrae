@@ -39,9 +39,38 @@ export function LightSwitch() {
       seen = false;
     }
     if (seen) return;
+    // On phones the hero's buttons sit where the nudge would, so it waits until the hero is behind.
+    if (window.matchMedia("(max-width: 767px)").matches) {
+      const onScroll = () => {
+        if (window.scrollY < window.innerHeight) return;
+        window.removeEventListener("scroll", onScroll);
+        setNudge(true);
+      };
+      window.addEventListener("scroll", onScroll, { passive: true });
+      return () => window.removeEventListener("scroll", onScroll);
+    }
     const t = window.setTimeout(() => setNudge(true), 2500);
     return () => clearTimeout(t);
   }, []);
+
+  // The nudge is a moment, not a fixture: it leaves after a few seconds or
+  // once the visitor scrolls on, and counts as seen for the session.
+  useEffect(() => {
+    if (!nudge) return;
+    try {
+      sessionStorage.setItem(NUDGE_KEY, "1");
+    } catch {
+      // ignore
+    }
+    const startY = window.scrollY;
+    const t = window.setTimeout(() => setNudge(false), 9000);
+    const onScroll = () => Math.abs(window.scrollY - startY) > window.innerHeight * 0.8 && setNudge(false);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      clearTimeout(t);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, [nudge]);
 
   const dismissNudge = useCallback(() => {
     setNudge(false);
@@ -96,14 +125,14 @@ export function LightSwitch() {
       {nudge && !state.on && (
         <div
           role="status"
-          className="absolute bottom-full mb-4 w-[min(300px,calc(100vw-32px))] border border-line bg-bg-raised p-4 text-sm shadow-[0_24px_60px_-28px_rgba(0,0,0,0.5)] right-0"
+          className="absolute bottom-full mb-4 w-[min(300px,calc(100vw-32px))] border border-line bg-bg-raised p-4 text-sm shadow-[0_24px_60px_-28px_rgba(0,0,0,0.5)] right-0 max-md:w-60 max-md:p-3"
         >
-          <p className="font-display text-lg italic leading-snug">{copy.light.nudge}</p>
+          <p className="font-display text-lg italic leading-snug max-md:text-base">{copy.light.nudge}</p>
           <div className="mt-3 flex gap-4">
-            <button type="button" className="label text-accent-text" onClick={flip}>
+            <button type="button" className="label caps text-accent-text" onClick={flip}>
               {copy.light.nudgeCta}
             </button>
-            <button type="button" className="label text-fg-muted" onClick={dismissNudge}>
+            <button type="button" className="label caps text-fg-muted" onClick={dismissNudge}>
               {copy.light.nudgeDismiss}
             </button>
           </div>
@@ -154,7 +183,7 @@ export function LightSwitch() {
           </svg>
         </button>
       </div>
-      <p className="label mt-2 text-[9px] text-fg-muted" aria-hidden>
+      <p className="label mt-2 text-xs text-fg-muted" aria-hidden>
         {copy.light.label} · {state.on ? copy.light.on : copy.light.off}
       </p>
       <p id={`${panelId}-hint`} className="sr-only">
@@ -178,7 +207,12 @@ function LightPanel({ id, onClose }: { id: string; onClose: () => void }) {
     >
       <div className="flex items-center justify-between">
         <p className="label text-fg-muted">{copy.light.settings}</p>
-        <button type="button" className="label text-fg-muted" onClick={onClose} aria-label={copy.light.closeSettings}>
+        <button
+          type="button"
+          className="label caps text-fg-muted"
+          onClick={onClose}
+          aria-label={copy.light.closeSettings}
+        >
           ✕
         </button>
       </div>
@@ -226,14 +260,14 @@ function LightPanel({ id, onClose }: { id: string; onClose: () => void }) {
       <div className="mt-6 flex gap-3">
         <button
           type="button"
-          className="label flex-1 bg-ochre px-3 py-3 text-espresso"
+          className="label caps flex-1 bg-ochre px-3 py-3 text-espresso"
           onClick={() => light.goldenHour()}
         >
           {copy.light.goldenHour}
         </button>
         <button
           type="button"
-          className="label border border-line px-3 py-3"
+          className="label caps border border-line px-3 py-3"
           onClick={() => {
             light.setDim(1);
             light.setKelvin(KELVIN.warm);

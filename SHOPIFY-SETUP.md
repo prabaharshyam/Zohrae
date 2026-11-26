@@ -43,10 +43,10 @@ Create these collections with these **handles** (the URL part):
 
 Collection metafields (namespace `zohrae`):
 
-| Key       | Type             | Use                                              |
-| --------- | ---------------- | ------------------------------------------------ |
-| `eyebrow` | single-line text | the small line above the title, e.g. "I · Lamps" |
-| `hidden`  | true/false       | keep it out of the menu                          |
+| Key       | Type             | Use                                                                     |
+| --------- | ---------------- | ----------------------------------------------------------------------- |
+| `eyebrow` | single-line text | the small line above the title, e.g. "Lamps" (plain words, no numerals) |
+| `hidden`  | true/false       | keep it out of the menu                                                 |
 
 ## 4. Products
 

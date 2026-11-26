@@ -28,7 +28,7 @@ export function MadeForLanding({
   const t = copy.madeFor;
   return (
     <div className="pb-24">
-      <section className="gutter mx-auto grid max-w-[1600px] items-center gap-10 pt-[calc(var(--header-h)+6vh)] md:grid-cols-[1fr_1fr] md:gap-16">
+      <section className="gutter mx-auto grid max-w-site items-center gap-10 pt-[calc(var(--header-h)+6vh)] md:grid-cols-[1fr_1fr] md:gap-16">
         <div>
           <p className="label text-fg-muted">{eyebrow}</p>
           <h1 className="font-display mt-5 text-[length:var(--fs-h1)] leading-[1.02]">{title}</h1>
@@ -46,7 +46,7 @@ export function MadeForLanding({
         </div>
       </section>
 
-      <Reveal className="gutter mx-auto mt-20 grid max-w-[1600px] gap-8 border-y border-line py-12 md:grid-cols-3">
+      <Reveal className="gutter mx-auto mt-20 grid max-w-site gap-8 border-y border-line py-12 md:grid-cols-3">
         {t.steps.map((s, i) => (
           <div key={s.title} className="reveal-item">
             <p className="numeral text-sm not-italic text-accent-text">0{i + 1}</p>
@@ -56,12 +56,12 @@ export function MadeForLanding({
         ))}
       </Reveal>
 
-      <div className="gutter mx-auto max-w-[1600px]">
+      <div className="gutter mx-auto max-w-site">
         <CollectionBrowser products={products} />
       </div>
 
       {concierge && (
-        <section className="gutter mx-auto mt-24 max-w-[1600px]">
+        <section className="gutter mx-auto mt-24 max-w-site">
           <div className="on-night relative overflow-hidden px-8 py-14 md:px-16 md:py-20">
             <p className="label text-fg-muted">{t.conciergeEyebrow}</p>
             <h2 className="font-display mt-4 max-w-2xl text-[length:var(--fs-h2)]">{t.conciergeTitle}</h2>
@@ -71,7 +71,7 @@ export function MadeForLanding({
               target="_blank"
               rel="noopener noreferrer"
               data-magnetic
-              className="label mt-8 inline-flex h-14 items-center bg-ochre px-8 text-espresso"
+              className="label caps mt-8 inline-flex h-14 items-center bg-ochre px-8 text-espresso"
             >
               {t.conciergeCta}
             </a>

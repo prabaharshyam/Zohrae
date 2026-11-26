@@ -39,7 +39,7 @@ export function ContactForm() {
         <span className="label text-fg-muted">{t.message}</span>
         <textarea required rows={5} value={message} onChange={(e) => setMessage(e.target.value)} className={field} />
       </label>
-      <button type="submit" data-magnetic className="label mt-8 h-14 w-full bg-ochre text-espresso">
+      <button type="submit" data-magnetic className="label caps mt-8 h-14 w-full bg-ochre text-espresso">
         {t.send}
       </button>
       <p className="mt-3 text-xs text-fg-muted">{t.sendHint}</p>

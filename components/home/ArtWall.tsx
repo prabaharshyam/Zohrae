@@ -62,10 +62,9 @@ export function ArtWall({ frames }: { frames: Product[] }) {
   const custom = frames.find((f) => f.tags.includes("custom"));
   return (
     <section ref={ref} className="art-wall relative overflow-hidden py-24 md:py-36">
-      <div className="gutter mx-auto grid max-w-[1600px] gap-16 md:grid-cols-[1fr_1.6fr] md:gap-20">
+      <div className="gutter mx-auto grid max-w-site gap-16 md:grid-cols-[1fr_1.6fr] md:gap-20">
         <div className="md:sticky md:top-32 md:self-start">
-          <p className="label text-fg-muted">{t.eyebrow}</p>
-          <h2 className="font-display mt-4 text-[length:var(--fs-h2)]">{t.title}</h2>
+          <h2 className="font-display text-[length:var(--fs-h2)]">{t.title}</h2>
           <p className="mt-5 max-w-md text-fg-muted">{t.body}</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <ButtonLink href="/collections/art-frames" arrow>
@@ -80,7 +79,7 @@ export function ArtWall({ frames }: { frames: Product[] }) {
 
           {/* Size guide, to scale: 1 cm = 2.2 px at md, against a sofa line */}
           <div className="size-guide mt-14">
-            <p className="label text-[10px] text-fg-muted">{t.sizesTitle}</p>
+            <p className="label text-xs text-fg-muted">{t.sizesTitle}</p>
             <div className="relative mt-6 flex h-[200px] items-end gap-5 border-b border-current/25 pb-0">
               {t.sizes.map((s) => {
                 const [w, h] = PAPER[s.name];

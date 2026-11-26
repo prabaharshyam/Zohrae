@@ -36,12 +36,11 @@ export function ShopTheRoom({ products }: { products: Product[] }) {
   const spot = HOTSPOTS[room.handle];
 
   return (
-    <section className="gutter mx-auto max-w-[1600px] py-20 md:flex md:min-h-svh md:items-center md:py-16">
+    <section className="gutter mx-auto max-w-site py-20 md:flex md:min-h-svh md:items-center md:py-16">
       <div className="grid w-full gap-10 md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:gap-16">
         {/* Left: the rooms, and the piece in the active one */}
         <div className="md:max-w-xl">
-          <p className="label text-fg-muted">{t.eyebrow}</p>
-          <h2 className="font-display mt-4 text-[length:var(--fs-h2)]">{t.title}</h2>
+          <h2 className="font-display text-[length:var(--fs-h2)]">{t.title}</h2>
           <p className="mt-4 max-w-md text-fg-muted">{t.body}</p>
 
           <div role="tablist" aria-label={t.title} className="mt-8 divide-y divide-line border-y border-line">
@@ -66,7 +65,7 @@ export function ShopTheRoom({ products }: { products: Product[] }) {
                   0{i + 1}
                 </span>
                 <span className="flex-1">
-                  <span className="label block text-[10px] text-fg-muted">{p.lifestyle?.room}</span>
+                  <span className="label block text-xs text-fg-muted">{p.lifestyle?.room}</span>
                   <span
                     className={clsx(
                       "font-display block text-2xl transition-[color,transform] duration-500 ease-silk",
@@ -90,9 +89,9 @@ export function ShopTheRoom({ products }: { products: Product[] }) {
 
           <Link
             href={`/products/${room.handle}`}
-            className="label mt-8 inline-flex items-center gap-3 border-b border-current/40 pb-1 hover:border-current"
+            className="label caps mt-8 inline-flex items-center gap-3 border-b border-current/40 pb-1 hover:border-current"
           >
-            {t.viewPiece}: {room.title} →
+            {t.viewPiece}: {room.title}
           </Link>
         </div>
 
@@ -146,14 +145,14 @@ export function ShopTheRoom({ products }: { products: Product[] }) {
               <p className="mt-2 line-clamp-2 text-sm text-fg-muted">{room.tagline}</p>
               <Link
                 href={`/products/${room.handle}`}
-                className="label mt-3 inline-block border-b border-current/40 pb-0.5"
+                className="label caps mt-3 inline-block border-b border-current/40 pb-0.5"
               >
                 {t.viewPiece}
               </Link>
             </div>
             <button
               type="button"
-              className="label self-start text-fg-muted"
+              className="label caps self-start text-fg-muted"
               onClick={() => setOpen(false)}
               aria-label={t.close}
             >

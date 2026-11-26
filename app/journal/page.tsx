@@ -14,7 +14,7 @@ const fmt = (d: string) => new Date(d).toLocaleDateString("en-IN", { day: "numer
 export default function JournalPage() {
   const [lead, ...rest] = ARTICLES;
   return (
-    <section className="gutter mx-auto max-w-[1600px] pb-24 pt-[calc(var(--header-h)+10vh)]">
+    <section className="gutter mx-auto max-w-site pb-24 pt-[calc(var(--header-h)+10vh)]">
       <p className="label text-fg-muted">Journal</p>
       <h1 className="font-display mt-5 text-[length:var(--fs-h1)]">Notes on light</h1>
       <Link
@@ -33,7 +33,7 @@ export default function JournalPage() {
           />
         </span>
         <span>
-          <span className="label block text-[10px] text-fg-muted">{fmt(lead.date)}</span>
+          <span className="label block text-xs text-fg-muted">{fmt(lead.date)}</span>
           <span className="font-display mt-3 block text-[length:var(--fs-h2)] leading-tight">{lead.title}</span>
           <span className="mt-4 block text-fg-muted">{lead.dek}</span>
         </span>
@@ -50,7 +50,7 @@ export default function JournalPage() {
                 className="object-cover transition-transform duration-[1.4s] ease-silk group-hover:scale-105"
               />
             </span>
-            <span className="label mt-5 block text-[10px] text-fg-muted">{fmt(a.date)}</span>
+            <span className="label mt-5 block text-xs text-fg-muted">{fmt(a.date)}</span>
             <span className="font-display mt-2 block text-3xl">{a.title}</span>
             <span className="mt-3 block text-fg-muted">{a.dek}</span>
           </Link>

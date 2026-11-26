@@ -44,6 +44,7 @@
   --fs-body: 1.0625rem;
   --fs-small: 0.875rem;
   --fs-label: 0.6875rem;
+  --fs-meta: 0.8125rem;
   --track-label: 0.28em;
   --lead-display: 0.95;
 
@@ -74,6 +75,8 @@
 }
 
 @theme inline {
+  /* The one page width (max-w-site). */
+  --container-site: 1600px;
   --color-ochre: var(--ochre);
   --color-ochre-deep: var(--ochre-deep);
   --color-ivory: var(--ivory);
@@ -150,10 +153,18 @@ canvas {
   line-height: var(--lead-display);
 }
 
+/* Small supporting text: sentence case, quiet. */
 .label {
   font-family: var(--font-sans);
-  font-size: var(--fs-label);
+  font-size: var(--fs-meta);
   font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 1.45;
+}
+
+/* Spaced capitals are kept for the menu and buttons only (a maison convention). */
+.caps {
+  font-size: var(--fs-label);
   letter-spacing: var(--track-label);
   text-transform: uppercase;
   line-height: 1.4;
@@ -282,7 +293,8 @@ canvas {
   height: 44px;
   border-radius: 50%;
   border: 1px solid var(--ivory);
-  animation: hotspot 2.2s var(--ease-silk) infinite;
+  animation: hotspot 2.2s var(--ease-silk) 2; /* two pulses, then rest */
+  opacity: 0;
 }
 @keyframes hotspot {
   from {
@@ -292,16 +304,6 @@ canvas {
   to {
     transform: scale(1.4);
     opacity: 0;
-  }
-}
-
-/* ─── Values marquee ───────────────────────────────────────── */
-.marquee {
-  animation: marquee 48s linear infinite;
-}
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
   }
 }
 
@@ -644,7 +646,12 @@ canvas {
   inset: -7px;
   border-radius: inherit;
   border: 1px solid rgb(232 196 120 / 0.75);
-  animation: touch-breathe 2.6s var(--ease-silk) infinite;
+  /* Breathes a few times to say "touch me", then rests (and stops for good once any lamp is touched). */
+  animation: touch-breathe 2.6s var(--ease-silk) 6;
+}
+[data-lamp-touched] .lamp-touch-dot::after {
+  animation: none;
+  opacity: 0;
 }
 .lamp-touch:hover .lamp-touch-dot,
 .lamp-touch:focus-visible .lamp-touch-dot {

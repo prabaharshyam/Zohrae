@@ -102,7 +102,7 @@ export function PersonalisedProduct({
     "mt-3 h-12 w-full border border-line bg-transparent px-4 text-base outline-none transition-colors focus:border-ochre";
 
   return (
-    <div className="gutter mx-auto grid max-w-[1600px] gap-10 pt-[calc(var(--header-h)+3rem)] md:grid-cols-[1.3fr_1fr] md:gap-16">
+    <div className="gutter mx-auto grid max-w-site gap-10 pt-[calc(var(--header-h)+3rem)] md:grid-cols-[1.3fr_1fr] md:gap-16">
       {/* On phones the preview stays pinned above the fields, so the name appears as you type. */}
       <div
         className={clsx(
@@ -120,7 +120,7 @@ export function PersonalisedProduct({
               aria-selected={view === v}
               onClick={() => setView(v)}
               className={clsx(
-                "label h-9 rounded-full border px-4 text-[10px] transition-colors",
+                "label caps h-9 rounded-full border px-4 text-[10px] transition-colors",
                 view === v ? "border-fg bg-fg text-bg" : "border-line text-fg-muted hover:text-fg",
               )}
             >
@@ -229,7 +229,7 @@ export function PersonalisedProduct({
                         <span className={clsx(l.font.className, "text-2xl leading-none")}>
                           {(text || p.text?.placeholder || "Aa").slice(0, 8)}
                         </span>
-                        <span className="label mt-1 text-[9px] text-fg-muted">{l.id}</span>
+                        <span className="label mt-1 text-xs text-fg-muted">{l.id}</span>
                       </button>
                     ))}
                   </div>
@@ -285,7 +285,7 @@ export function PersonalisedProduct({
                       </span>
                     )}
                     <span className="text-sm">
-                      <span className="label block text-[10px]">{photo ? t.changePhoto : t.choosePhoto}</span>
+                      <span className="label block text-xs">{photo ? t.changePhoto : t.choosePhoto}</span>
                       <span className="mt-1 block text-fg-muted">
                         {photo?.status === "uploading"
                           ? t.uploading
@@ -342,7 +342,7 @@ export function PersonalisedProduct({
               href={whatsappHref(t.whatsappHello(product.title))}
               target="_blank"
               rel="noopener noreferrer"
-              className="label mt-5 inline-flex h-11 items-center border border-current/40 px-5 text-[10px] hover:border-current"
+              className="label caps mt-5 inline-flex h-11 items-center border border-current/40 px-5 text-[10px] hover:border-current"
             >
               {t.bulkCta}
             </a>
@@ -567,7 +567,7 @@ function Preview(props: {
               </div>
             </div>
           </div>
-          <span className="label absolute bottom-[5%] text-[10px] text-fg-muted" style={{ fontFamily: sans }}>
+          <span className="label absolute bottom-[5%] text-xs text-fg-muted" style={{ fontFamily: sans }}>
             {size} · {finish}
           </span>
         </div>

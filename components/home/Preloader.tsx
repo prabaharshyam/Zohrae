@@ -88,14 +88,14 @@ export function Preloader() {
             type="button"
             data-magnetic
             onClick={() => enter(true)}
-            className="intro-choice label h-12 rounded-full border border-glow/60 px-8 text-glow opacity-0 transition-colors hover:bg-glow hover:text-night"
+            className="intro-choice label caps h-12 rounded-full border border-glow/60 px-8 text-glow opacity-0 transition-colors hover:bg-glow hover:text-night"
           >
             {copy.home.enterSound}
           </button>
           <button
             type="button"
             onClick={() => enter(false)}
-            className="intro-choice label h-12 px-6 text-moon/60 opacity-0 transition-colors hover:text-moon"
+            className="intro-choice label caps h-12 px-6 text-moon/60 opacity-0 transition-colors hover:text-moon"
           >
             {copy.home.enterSilent}
           </button>
