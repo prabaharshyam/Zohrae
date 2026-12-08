@@ -839,3 +839,13 @@ canvas {
   background: linear-gradient(90deg, transparent, var(--ochre) 30%, #fff1cf 70%, var(--glow));
   box-shadow: 0 0 16px rgb(255 184 105 / 0.8);
 }
+
+/* Phones: the sticky buy bar is showing, so the light switch steps up above it. */
+@media (max-width: 767px) {
+  .light-switch {
+    transition: bottom 500ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  html[data-buybar] .light-switch {
+    bottom: calc(88px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}

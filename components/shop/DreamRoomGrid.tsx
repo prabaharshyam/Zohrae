@@ -14,7 +14,7 @@ export function DreamRoomGrid({ products }: { products: Product[] }) {
     return (
       <div className="flex flex-col items-start gap-6 py-16">
         <p className="font-display text-2xl italic text-fg-muted">{copy.dreamRoom.empty}</p>
-        <Link href="/collections/lumiere" className="label caps border-b border-current/40 pb-1">
+        <Link href="/shop" className="label caps border-b border-current/40 pb-1">
           {copy.cart.emptyCta}
         </Link>
       </div>

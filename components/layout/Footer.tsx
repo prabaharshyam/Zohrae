@@ -9,6 +9,8 @@ import { FooterWordmark } from "./FooterWordmark";
 import { InstagramIcon, WhatsAppIcon } from "@/components/ui/icons";
 import { copy } from "@/copy/en";
 import { whatsappHref } from "@/lib/format";
+import { getProducts } from "@/lib/commerce";
+import { summarise } from "@/lib/catalogue";
 
 async function currentYear() {
   "use cache";
@@ -17,7 +19,20 @@ async function currentYear() {
 }
 
 export async function Footer() {
-  const year = await currentYear();
+  const [year, products] = await Promise.all([currentYear(), getProducts()]);
+  // The Shop column lists only categories that have pieces, so it grows with the catalogue.
+  const columns = copy.footer.columns.map((col, i) =>
+    i === 0
+      ? {
+          ...col,
+          links: [
+            { label: copy.nav.shopAll(products.length), href: "/shop" },
+            ...summarise(products).map((c) => ({ label: c.title, href: `/shop/${c.slug}` })),
+            ...col.links,
+          ],
+        }
+      : col,
+  );
   const gstin = business.gstin;
 
   return (
@@ -58,7 +73,7 @@ export async function Footer() {
           </div>
 
           {/* On phones the long Shop list takes the left column; the rest stack beside it. */}
-          {copy.footer.columns.map((col, i) => (
+          {columns.map((col, i) => (
             <nav key={col.title} aria-label={col.title} className={i === 0 ? "max-md:row-span-2" : undefined}>
               <h2 className="label mb-5 text-fg-muted">{col.title}</h2>
               <ul className="space-y-3 text-[0.95rem] max-md:text-sm">

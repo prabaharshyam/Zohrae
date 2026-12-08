@@ -1,5 +1,16 @@
 # Changelog
 
+## Shop that grows with the catalogue (8 Dec 2026)
+
+- **Every category on the second screen.** Under the hero, a new "Find your piece" row shows four photo tiles: Lamps, Vases & Planters, Art Frames, Gifts & Wedding, each with a live count. On a phone, vases used to appear on screen 18 and wedding badges on screen 23; now all four are one swipe from the top.
+- **Lamp chapters: four → three** (still chosen with the `featured` tag), so the drama stays without burying everything else.
+- **"New in the atelier" replaces the eight-lamp grid.** It shows the eight newest pieces from every category: products tagged `new` first, then the most recently added in Shopify. Lamps in it keep their switches and the lights pill.
+- **A new Shop page** (`/shop`, plus `/shop/lamps`, `/shop/vases-planters`, `/shop/art-frames`, `/shop/gifts-wedding`) with the categories as tabs. A product joins its category by its Shopify product type, so new products need no code. "Collections" in the header is now **Shop**, with a menu of the four categories (photo and count) beside the collections.
+- **Nothing empty is ever shown.** Categories and collections with no products are left out of the menu, the home tiles and the footer until their first piece arrives. An empty collection reached from an old link says "First pieces arriving soon", with WhatsApp and the other categories.
+- **Collections in a fixed order** (Lamps first) instead of Shopify's alphabetical order.
+- **Smarter filters.** Price bands are worked out from the pieces on the page (so ₹149 badges and ₹4,900 lamps each get sensible bands), Finish and Size appear when products have them, and long lists show 24 at a time with "Show more".
+- **Phones:** filters and sorting open in a bottom sheet from one "Filter & sort" button. On product pages a slim **buy bar** (name, price, Add) stays at the bottom whenever the main button is off screen; the light switch steps up above it. For personalised and per-piece items the bar takes you back to the fields first.
+
 ## Fixes after review (17 Oct 2026)
 
 - **No more stretched products on hover.** The 3D turn treats every lamp as a perfectly round form, so twisted and asymmetric lamps (Sora, Onda) warped as they turned. It's now off on product cards, product pages, vessels and the Light Finder, where a gentler tilt and sheen remain. It stays only on the large spotlight lamps, with half the depth and a smaller turn.
