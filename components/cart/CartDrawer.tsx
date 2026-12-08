@@ -116,7 +116,7 @@ export function CartContents({ onNavigate, page }: { onNavigate?: () => void; pa
           )}
         >
           <p className="font-display text-2xl italic text-fg-muted">{copy.cart.empty}</p>
-          <Link href="/collections/lumiere" onClick={onNavigate} className="label caps border-b border-current/40 pb-1">
+          <Link href="/shop" onClick={onNavigate} className="label caps border-b border-current/40 pb-1">
             {copy.cart.emptyCta}
           </Link>
         </div>

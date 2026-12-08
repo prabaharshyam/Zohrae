@@ -65,6 +65,8 @@ export type Product = {
   availableForSale: boolean;
   tags: string[];
   collections: string[];
+  /** When the product was added (ISO date); drives "New in". */
+  createdAt?: string;
 
   /** Gallery images; the first is the card shot (for lamps: the switched-off cut-out). Empty → placeholder. */
   images: ImageAsset[];

@@ -1,7 +1,7 @@
 "use client";
 
 import clsx from "clsx";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { copy } from "@/copy/en";
 import { track } from "@/lib/analytics";
 import { cart, type CartAttribute } from "@/lib/cart/store";
@@ -85,6 +85,7 @@ export function BuyBox({
     [product.variants, selected],
   );
   const visibleOptions = product.options.filter((o) => o.values.length > 1);
+  const row = useRef<HTMLDivElement>(null);
   const available = Boolean(variant?.availableForSale);
 
   const add = (e: React.MouseEvent<HTMLButtonElement>) => {
@@ -187,7 +188,7 @@ export function BuyBox({
           {problem}
         </p>
       )}
-      <div className="mt-8 flex gap-3">
+      <div ref={row} className="mt-8 flex gap-3">
         <div className="flex h-14 items-center border border-line" role="group" aria-label={copy.product.quantity}>
           <button
             type="button"
@@ -243,6 +244,86 @@ export function BuyBox({
         </p>
       )}
       <p className="mt-4 text-sm text-fg-muted">{copy.product.shipsIn}</p>
+      <StickyBuyBar
+        target={row}
+        title={product.title}
+        detail={variant && visibleOptions.length ? variant.title : undefined}
+        price={
+          (variant ? formatPrice(variant.price) : formatPrice(product.priceRange.min)) +
+          (product.unit ? ` / ${product.unit.label}` : "")
+        }
+        available={available}
+        // Personalised pieces need their fields filled first: take the customer back to them.
+        onAdd={(e) =>
+          validate || product.unit ? row.current?.scrollIntoView({ behavior: "smooth", block: "center" }) : add(e)
+        }
+      />
+    </div>
+  );
+}
+
+/**
+ * Phones: when the main Add button is off screen, a slim bar keeps the price
+ * and Add within thumb's reach. It lifts the floating light switch while shown.
+ */
+function StickyBuyBar({
+  target,
+  title,
+  detail,
+  price,
+  available,
+  onAdd,
+}: {
+  target: React.RefObject<HTMLDivElement | null>;
+  title: string;
+  detail?: string;
+  price: string;
+  available: boolean;
+  onAdd: (e: React.MouseEvent<HTMLButtonElement>) => void;
+}) {
+  const [show, setShow] = useState(false);
+  useEffect(() => {
+    const el = target.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([entry]) => setShow(!entry.isIntersecting), {
+      rootMargin: "0px 0px -40px 0px",
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [target]);
+  useEffect(() => {
+    const root = document.documentElement;
+    if (show) root.dataset.buybar = "";
+    else delete root.dataset.buybar;
+    return () => void delete root.dataset.buybar;
+  }, [show]);
+
+  return (
+    <div
+      aria-hidden={!show}
+      inert={!show}
+      className={clsx(
+        "fixed inset-x-0 bottom-0 z-30 border-t border-line bg-bg/95 backdrop-blur-sm transition-transform duration-500 ease-silk md:hidden",
+        show ? "translate-y-0" : "translate-y-full",
+      )}
+    >
+      <div className="gutter flex items-center gap-4 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))]">
+        <div className="min-w-0 flex-1">
+          <p className="font-display truncate text-lg leading-tight">{title}</p>
+          <p className="truncate text-xs text-fg-muted">
+            <span className="text-fg tabular-nums">{price}</span>
+            {detail && ` · ${detail}`}
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={onAdd}
+          disabled={!available}
+          className="label caps h-12 shrink-0 bg-ochre px-6 text-espresso disabled:opacity-50"
+        >
+          {available ? copy.product.addToCart : copy.product.soldOut}
+        </button>
+      </div>
     </div>
   );
 }

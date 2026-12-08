@@ -1,6 +1,7 @@
 "use client";
 
 import clsx from "clsx";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
@@ -11,10 +12,13 @@ import { copy } from "@/copy/en";
 import { cart, cartCount, useCart } from "@/lib/cart/store";
 import { useWishlist } from "@/lib/wishlist/store";
 import { useLenis } from "@/lib/motion/SmoothScroll";
+import type { CategorySummary } from "@/lib/catalogue";
 
 type NavCollection = { handle: string; title: string; eyebrow: string };
 
-export function Header({ collections }: { collections: NavCollection[] }) {
+type NavProps = { collections: NavCollection[]; categories: CategorySummary[]; total: number };
+
+export function Header({ collections, categories, total }: NavProps) {
   const pathname = usePathname();
   const lenis = useLenis();
   const [scrolled, setScrolled] = useState(false);
@@ -151,7 +155,13 @@ export function Header({ collections }: { collections: NavCollection[] }) {
                   >
                     {collectionsLink.label}
                   </button>
-                  <CollectionsPanel id={panelId} open={collectionsOpen} collections={collections} />
+                  <ShopPanel
+                    id={panelId}
+                    open={collectionsOpen}
+                    collections={collections}
+                    categories={categories}
+                    total={total}
+                  />
                 </li>
                 {otherLinks.map((item) => (
                   <li key={item.href}>
@@ -214,7 +224,7 @@ export function Header({ collections }: { collections: NavCollection[] }) {
         </div>
       </header>
 
-      <MobileMenu id={menuId} open={menuOpen} collections={collections} />
+      <MobileMenu id={menuId} open={menuOpen} collections={collections} categories={categories} total={total} />
     </>
   );
 }
@@ -241,39 +251,88 @@ function IconLink({
   );
 }
 
-function CollectionsPanel({ id, open, collections }: { id: string; open: boolean; collections: NavCollection[] }) {
+function Thumb({ src }: { src?: CategorySummary["cover"] }) {
+  return (
+    <span className="relative block size-16 shrink-0 overflow-hidden bg-bg">
+      {src && (
+        <Image src={src.url} alt="" fill sizes="64px" className={clsx("object-cover", src.onWhite && "on-white")} />
+      )}
+    </span>
+  );
+}
+
+/** Desktop "Shop" panel: the four categories with a photo and a count, then the collections. */
+function ShopPanel({ id, open, collections, categories, total }: NavProps & { id: string; open: boolean }) {
   return (
     <div
       id={id}
       hidden={!open}
-      className="absolute left-0 top-full mt-3 w-[min(560px,80vw)] border border-line bg-bg-raised p-8 shadow-[0_30px_60px_-30px_rgba(42,29,21,0.35)]"
+      className="absolute left-0 top-full mt-3 grid w-[min(760px,86vw)] grid-cols-[1.4fr_1fr] gap-10 border border-line bg-bg-raised p-8 shadow-[0_30px_60px_-30px_rgba(42,29,21,0.35)]"
     >
-      <p className="label mb-6 text-fg-muted">{copy.nav.collectionsMenuTitle}</p>
-      <ul className="grid grid-cols-2 gap-x-8 gap-y-5 normal-case tracking-normal">
-        {collections.map((c) => (
-          <li key={c.handle}>
-            <Link href={`/collections/${c.handle}`} className="group block">
-              <span className="label block text-xs text-fg-muted">{c.eyebrow}</span>
-              <span className="font-display block text-2xl transition-colors group-hover:text-accent-text">
-                {c.title}
-              </span>
-            </Link>
-          </li>
-        ))}
-      </ul>
+      <div>
+        <p className="label mb-5 text-fg-muted">{copy.nav.shopMenuTitle}</p>
+        <ul className="space-y-3 normal-case tracking-normal">
+          {categories.map((c) => (
+            <li key={c.slug}>
+              <Link href={`/shop/${c.slug}`} className="group flex items-center gap-4">
+                <Thumb src={c.cover} />
+                <span>
+                  <span className="font-display block text-2xl transition-colors group-hover:text-accent-text">
+                    {c.title}
+                  </span>
+                  <span className="label block text-xs text-fg-muted">{copy.home.categories.cta(c.count)}</span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <Link href="/shop" className="label caps mt-6 inline-block border-b border-current/40 pb-1">
+          {copy.nav.shopAll(total)}
+        </Link>
+      </div>
+      <div>
+        <p className="label mb-5 text-fg-muted">{copy.nav.collectionsMenuTitle}</p>
+        <ul className="space-y-3 normal-case tracking-normal">
+          {collections.map((c) => (
+            <li key={c.handle}>
+              <Link href={`/collections/${c.handle}`} className="group block">
+                <span className="label block text-[10px] text-fg-muted">{c.eyebrow}</span>
+                <span className="font-display block text-lg transition-colors group-hover:text-accent-text">
+                  {c.title}
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   );
 }
 
-function MobileMenu({ id, open, collections }: { id: string; open: boolean; collections: NavCollection[] }) {
+function MobileMenu({ id, open, collections, categories, total }: NavProps & { id: string; open: boolean }) {
   return (
     <div id={id} hidden={!open} className="fixed inset-0 z-40 overflow-y-auto bg-bg pt-20 md:hidden">
       <nav aria-label="Mobile" className="gutter flex min-h-full flex-col pb-10">
-        <p className="label mb-4 text-fg-muted">{copy.nav.collectionsMenuTitle}</p>
-        <ul className="space-y-1">
+        <p className="label mb-4 text-fg-muted">{copy.nav.shopMenuTitle}</p>
+        <ul className="divide-y divide-line border-y border-line">
+          {categories.map((c) => (
+            <li key={c.slug}>
+              <Link href={`/shop/${c.slug}`} className="flex items-center gap-4 py-3">
+                <Thumb src={c.cover} />
+                <span className="font-display flex-1 text-[1.9rem] leading-tight">{c.title}</span>
+                <span className="label text-xs text-fg-muted">{c.count}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <Link href="/shop" className="label caps mt-5 self-start border-b border-current/40 pb-1">
+          {copy.nav.shopAll(total)}
+        </Link>
+        <p className="label mb-3 mt-10 text-fg-muted">{copy.nav.collectionsMenuTitle}</p>
+        <ul className="grid grid-cols-2 gap-x-4 gap-y-2">
           {collections.map((c) => (
             <li key={c.handle}>
-              <Link href={`/collections/${c.handle}`} className="font-display block py-1.5 text-[2.25rem]">
+              <Link href={`/collections/${c.handle}`} className="font-display block py-1 text-lg">
                 {c.title}
               </Link>
             </li>

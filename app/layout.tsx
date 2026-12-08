@@ -9,7 +9,8 @@ import { Header } from "@/components/layout/Header";
 import { LightSwitch } from "@/components/light/LightSwitch";
 import { copy } from "@/copy/en";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { getCollections } from "@/lib/commerce";
+import { getCollections, getProducts } from "@/lib/commerce";
+import { liveCollections, summarise } from "@/lib/catalogue";
 import { business } from "@/lib/business";
 import { absolute, siteUrl } from "@/lib/site";
 import { INTRO_BOOT_SCRIPT, LIGHT_BOOT_SCRIPT } from "@/lib/boot-scripts";
@@ -34,9 +35,14 @@ export const viewport: Viewport = {
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
-  const collections = (await getCollections())
-    .filter((c) => !c.hidden)
-    .map(({ handle, title, eyebrow }) => ({ handle, title, eyebrow }));
+  // The menu grows with the catalogue: categories and collections appear once they hold a piece.
+  const [allCollections, products] = await Promise.all([getCollections(), getProducts()]);
+  const collections = liveCollections(allCollections, products).map(({ handle, title, eyebrow }) => ({
+    handle,
+    title,
+    eyebrow,
+  }));
+  const categories = summarise(products);
 
   return (
     <html
@@ -74,7 +80,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           ]}
         />
         <SmoothScroll>
-          <Header collections={collections} />
+          <Header collections={collections} categories={categories} total={products.length} />
           <main id="main" tabIndex={-1} className="flex-1 outline-none">
             {children}
           </main>

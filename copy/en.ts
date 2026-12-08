@@ -22,12 +22,14 @@ export const copy = {
 
   nav: {
     primary: [
-      { label: "Collections", href: "/collections/lumiere" },
+      { label: "Shop", href: "/shop" },
       { label: "Atelier", href: "/atelier" },
       { label: "Wedding", href: "/wedding" },
       { label: "Gifts", href: "/personalised" },
     ],
     collectionsMenuTitle: "The collections",
+    shopMenuTitle: "Shop by category",
+    shopAll: (n: number) => `Shop all ${n} pieces`,
     search: "Search",
     wishlist: "Dream Room",
     account: "Account",
@@ -60,10 +62,15 @@ export const copy = {
       cta: "See every lamp",
     },
 
-    collection: {
-      title: "Every lamp, one room",
-      body: "The whole collection, side by side. Touch the gold button on any base to light it, or light them all at once.",
-      cta: (n: number) => `Explore all ${n} lamps`,
+    categories: {
+      title: "Find your piece",
+      cta: (n: number) => (n === 1 ? "1 piece" : `${n} pieces`),
+    },
+
+    newIn: {
+      title: "New in the atelier",
+      body: "The latest pieces from every corner of the studio. Touch the gold button on any lamp to light it, or light them all at once.",
+      cta: (n: number) => `Shop all ${n} pieces`,
     },
 
     why: {
@@ -271,6 +278,30 @@ export const copy = {
     giftPlaceholder: "Happy housewarming, Meera. May every evening be golden.",
   },
 
+  /** The four shop categories (lib/catalogue.ts decides which products belong to each). */
+  categories: {
+    lamps: {
+      title: "Lamps",
+      eyebrow: "Lumière",
+      description: "Sculptural lamps, printed layer by layer and finished by hand. Jewellery for a room.",
+    },
+    "vases-planters": {
+      title: "Vases & Planters",
+      eyebrow: "Vessels",
+      description: "Quiet forms for living things, and small objets for shelves and thresholds.",
+    },
+    "art-frames": {
+      title: "Art Frames",
+      eyebrow: "Galleria",
+      description: "Framed art for the walls around the light, in A3, A2 and A1. Ours, or yours.",
+    },
+    "gifts-wedding": {
+      title: "Gifts & Wedding",
+      eyebrow: "Fatto per te",
+      description: "Names, monograms and photographs made into keepsakes, from one gift to a whole wedding party.",
+    },
+  },
+
   shop: {
     all: "All",
     allPrices: "Any price",
@@ -282,7 +313,24 @@ export const copy = {
     sortNew: "New",
     sortPriceAsc: "Price, low to high",
     sortPriceDesc: "Price, high to low",
-    none: "Nothing here at that price. Try another filter.",
+    none: "Nothing matches those filters. Try another.",
+    clear: "Clear filters",
+    title: "The Shop",
+    eyebrow: "Every piece",
+    description:
+      "Lamps, vessels, art for the walls and keepsakes made for someone. All printed layer by layer and finished by hand in India.",
+    filters: "Filter & sort",
+    closeFilters: "Close filters",
+    showResults: (n: number) => `Show ${n === 1 ? "1 piece" : `${n} pieces`}`,
+    price: "Price",
+    loadMore: (n: number) => `Show ${n} more`,
+    shownOf: (a: number, b: number) => `Showing ${a} of ${b}`,
+    soonTitle: "First pieces arriving soon",
+    soonBody:
+      "We're finishing the first pieces for this collection by hand. Tell us what you're looking for and we'll let you know the moment they're ready.",
+    soonCta: "Ask on WhatsApp",
+    soonHello: (title: string) => `Hello Zohraé! I'm interested in ${title}. Please let me know when pieces arrive.`,
+    elsewhere: "Meanwhile, in the atelier",
     pieces: "The pieces",
   },
 
@@ -366,10 +414,6 @@ export const copy = {
       {
         title: "Shop",
         links: [
-          { label: "Lumière — Lamps", href: "/collections/lumiere" },
-          { label: "Vases & Vessels", href: "/collections/vases-vessels" },
-          { label: "Planters", href: "/collections/planters" },
-          { label: "Art Wall Frames", href: "/collections/art-frames" },
           { label: "Personalised Gifts", href: "/personalised" },
           { label: "Wedding Atelier", href: "/wedding" },
           { label: "Find your light", href: "/light-finder" },

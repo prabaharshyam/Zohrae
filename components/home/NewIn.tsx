@@ -5,27 +5,23 @@ import { Reveal } from "@/components/ui/Reveal";
 import { copy } from "@/copy/en";
 import type { Product } from "@/lib/commerce/types";
 
-/** How many lamps the home page shows before handing over to the collection page. */
-const LIMIT = 8;
-
 /**
- * II · The full collection, after the spotlight chapters: every lamp as a
- * card on the dark ground, each with its own switch, plus one pill to light
- * them all. Grows with the catalogue; past LIMIT it hands over to the
- * collection page.
+ * II · New in: the latest pieces from every category on the dark ground, lamps
+ * with their own switch plus one pill to light them all. Tag a product `new` in
+ * Shopify to put it first; otherwise the most recently added lead.
  */
-export function CollectionGrid({ lamps }: { lamps: Product[] }) {
-  const t = copy.home.collection;
-  const shown = lamps.slice(0, LIMIT);
+export function NewIn({ products, total }: { products: Product[]; total: number }) {
+  const t = copy.home.newIn;
+  const shown = products;
   return (
-    <section id="collection" data-header-tone data-torch className="on-night relative py-24 md:py-36">
+    <section id="new-in" data-header-tone data-torch className="on-night relative py-24 md:py-36">
       <Reveal className="gutter relative z-[1] mx-auto max-w-site">
         <div className="reveal-item flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <div className="max-w-xl">
             <h2 className="font-display text-[length:var(--fs-h2)]">{t.title}</h2>
             <p className="mt-4 text-fg-muted">{t.body}</p>
           </div>
-          <LightsPill handles={shown.filter((p) => p.imageOn).map((p) => p.handle)} />
+          {shown.some((p) => p.imageOn) && <LightsPill handles={shown.filter((p) => p.imageOn).map((p) => p.handle)} />}
         </div>
 
         <div className="mt-14 grid grid-cols-2 gap-x-4 gap-y-12 md:grid-cols-4 md:gap-x-8 md:gap-y-16">
@@ -37,8 +33,8 @@ export function CollectionGrid({ lamps }: { lamps: Product[] }) {
         </div>
 
         <div className="reveal-item mt-16 flex justify-center">
-          <ButtonLink href="/collections/lumiere" variant="ghost" arrow>
-            {t.cta(lamps.length)}
+          <ButtonLink href="/shop" variant="ghost" arrow>
+            {t.cta(total)}
           </ButtonLink>
         </div>
       </Reveal>

@@ -32,7 +32,7 @@ const PRODUCT_METAFIELDS = [
 
 const IMAGE = `url width height altText`;
 const PRODUCT_FIELDS = `
-  id handle title productType description tags availableForSale
+  id handle title productType description tags availableForSale createdAt
   collections(first: 20) { nodes { handle } }
   priceRange { minVariantPrice { amount } maxVariantPrice { amount } }
   options { name optionValues { name swatch { color } } }
@@ -59,6 +59,7 @@ type ShopProduct = {
   description: string;
   tags: string[];
   availableForSale: boolean;
+  createdAt: string;
   collections: { nodes: { handle: string }[] };
   priceRange: { minVariantPrice: { amount: string }; maxVariantPrice: { amount: string } };
   options: { name: string; optionValues: { name: string; swatch: { color: string | null } | null }[] }[];
@@ -134,6 +135,7 @@ function toProduct(p: ShopProduct): Product {
     options: p.options.map((o) => ({ name: o.name, values: o.optionValues.map((v) => v.name) })),
     availableForSale: p.availableForSale,
     tags: p.tags,
+    createdAt: p.createdAt,
     collections: p.collections.nodes.map((c) => c.handle),
     images: imageOff ? [imageOff, ...gallery] : gallery,
     imageOff:
@@ -188,7 +190,7 @@ export const shopifyCommerce: Commerce = {
     return d.collection ? toCollection(d.collection) : undefined;
   },
   async getProducts({ collection, type, limit } = {}) {
-    const first = Math.min(limit ?? 100, 250);
+    const first = Math.min(limit ?? 250, 250);
     let nodes: ShopProduct[];
     if (collection) {
       const d = await storefront<{ collection: { products: { nodes: ShopProduct[] } } | null }>(

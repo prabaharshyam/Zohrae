@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CollectionBrowser } from "@/components/shop/CollectionBrowser";
+import { ComingSoon } from "@/components/shop/ShopView";
 import { getCollection, getCollections, getProducts } from "@/lib/commerce";
 
 export async function generateStaticParams() {
@@ -18,10 +19,14 @@ export async function generateMetadata({ params }: PageProps<"/collections/[hand
     : {};
 }
 
-/** A collection: its story, then the browsable grid (filters, sorting, one switch for every lamp). */
+/** A collection: its story, then the browsable grid (filters, sorting, one switch for every lamp), or a calm "arriving soon" when it's empty. */
 export default async function CollectionPage({ params }: PageProps<"/collections/[handle]">) {
   const { handle } = await params;
-  const [collection, products] = await Promise.all([getCollection(handle), getProducts({ collection: handle })]);
+  const [collection, products, all] = await Promise.all([
+    getCollection(handle),
+    getProducts({ collection: handle }),
+    getProducts(),
+  ]);
   if (!collection) notFound();
 
   return (
@@ -32,7 +37,11 @@ export default async function CollectionPage({ params }: PageProps<"/collections
         <p className="mt-6 max-w-xl text-fg-muted">{collection.description}</p>
       </header>
 
-      <CollectionBrowser products={products} />
+      {products.length ? (
+        <CollectionBrowser products={products} />
+      ) : (
+        <ComingSoon title={collection.title} products={all} />
+      )}
     </div>
   );
 }
