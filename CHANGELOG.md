@@ -1,5 +1,9 @@
 # Changelog
 
+## ECC installed for Claude Code (8 Dec 2026)
+
+- **ECC (everything-claude-code)**, the Claude Code toolkit that won Anthropic's hackathon, is installed in `.claude/` for anyone working on the site with Claude Code: 35 helper agents (planner, code and security reviewers, build fixer, end-to-end tester, SEO, accessibility), 69 slash commands and 48 workflow skills. Only the parts that fit this project are kept: no automatic hooks, no background processes, and nothing for programming languages the site doesn't use. Nothing on the website itself changes. Details in `.claude/skills/README.md`.
+
 ## Fixes after review (17 Oct 2026)
 
 - **No more stretched products on hover.** The 3D turn treats every lamp as a perfectly round form, so twisted and asymmetric lamps (Sora, Onda) warped as they turned. It's now off on product cards, product pages, vessels and the Light Finder, where a gentler tilt and sheen remain. It stays only on the large spotlight lamps, with half the depth and a smaller turn.
