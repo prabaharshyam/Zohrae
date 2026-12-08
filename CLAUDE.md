@@ -43,6 +43,10 @@ Zohraé (brand of **ZEREH VENTURES**, GSTIN 33GDZPS4274J1ZK) is an ultra-luxury 
 
 Six design skills live in `.claude/skills/` (frontend-design, ui-ux-pro-max, impeccable, web-design-guidelines, vercel-react-view-transitions, unslop; sources in `.claude/skills/README.md`). Use them for craft: spacing, contrast, copy, consistency, accessibility, performance. **The Zohraé brand is pinned and wins over their taste defaults:** ivory/espresso/ochre, Bodoni Moda + Jost, italic flourishes, the light switch, and the 3D, motion and delight the owner asked for are not "slop" here. Show the owner any audit and proposed direction before changing the look.
 
+## ECC (everything-claude-code)
+
+A trimmed project-level install of [ECC](https://github.com/affaan-m/ECC) v2.2.3 lives in `.claude/`: agents in `.claude/agents/`, slash commands in `.claude/commands/`, workflow skills in `.claude/skills/`, and rules in `.claude/rules/ecc/` (common, typescript, react, web only). No ECC hooks, MCP servers or settings are installed. Details and what was left out: `.claude/skills/README.md`. **This file wins over ECC.** Its generic rules (TDD first, 80% coverage, strict immutability, its commit format) are guidance here, not requirements; the checks under "Before you push" are the bar.
+
 ## Content rules
 
 - Never invent reviews, testimonials, awards or offers. Launch offers stay generic until a real discount exists in Shopify.
